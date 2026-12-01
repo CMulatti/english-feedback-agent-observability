@@ -1,0 +1,92 @@
+{
+  "texto": "Hi Jim,\nI wake up at 6.00 am, I take a shower and dress up for line up in the Alpatacal Courtyard and take breakfast in the mess hall. After that, I have classes from 8.00 to 1300. Then, I line up in the Alpatacal Courtyard and have lunch in the Mess Hall. Then, I go to the classroom and have lessons. After that, I go to the Alpatacal Courtyard and have dinner. Next, I study in the library and go to bed in the barracks at 10.00 pm.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 89,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.89,
+    "estado_extension": "below_minimum",
+    "vocabulario_encontrado": [
+      "wake up",
+      "line up",
+      "have lunch",
+      "have dinner",
+      "study",
+      "barracks",
+      "mess hall",
+      "alpatacal courtyard",
+      "classroom",
+      "library"
+    ],
+    "tiene_saludo": true,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Language: system 4.5 -> teacher 3 (Reason: Few errors, but the same basic structures are repeated throughout; limited range corresponds to band 3, not 5.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-3"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 3.5
+      }
+    ],
+    "mediana": {
+      "Content": 3.0,
+      "Organization": 3.0,
+      "Language": 3.0
+    },
+    "rango": {
+      "Content": 0.0,
+      "Organization": 0.0,
+      "Language": 0.5
+    },
+    "criterios_en_desacuerdo": [],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student addresses the task by describing a daily routine. Looking at the content points one by one: 1. [essential] Daily routine is fully answered from waking up at 6:00 am to going to bed at 10:00 pm. 2. [essential] Activities and how often: the text describes activities such as classes, lunch, dinner, and studying, but it does not mention how often any of these activities take place, nor is frequency clear from the context. Therefore, this essential point is missing. 3. [accessory] Free time is omitted. 4. [accessory] Opinion on whether life in the Military Academy is hard is omitted. Since an essential point is missing, the reader is not fully informed, but because the daily routine is clearly communicated, the reader is on the whole informed. This corresponds to band 3.\nOrganization: The text follows the expected format by including a greeting (\"Hi Jim\") and is presented as a reply, avoiding any penalty for format. The text is connected using basic, high-frequency linking words and time references (\"After that\", \"Then\", \"Next\"). This matches band 3.\nLanguage: The student uses everyday vocabulary reasonably appropriately, including taught vocabulary related to the course (wake up, line up, Alpatacal Courtyard, mess hall, classes, classroom, library, barracks). Simple grammatical forms in the present simple are used with some degree of control, with subjects present and correct verb forms (\"I wake up\", \"I have classes\", \"I study\"). There are minor spelling and phrasing errors like \"dress up\" and \"take breakfast\", but meaning is never impeded. The range is somewhat limited, repeating basic structures. This corresponds to band 3.\n\n## Target grammar\nThe student demonstrates control of the present simple tense with first-person singular subjects to describe habitual actions, such as \"I wake up at 6.00 am\" and \"I study in the library\".\n\nScores: Content 3 | Organization 3 | Language 3",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "revision_rapida",
+    "motivo": "estandar",
+    "razon": "Standard case within the criteria."
+  },
+  "duracion_s": 7.4
+}

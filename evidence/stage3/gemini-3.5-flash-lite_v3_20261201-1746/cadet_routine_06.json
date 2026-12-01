@@ -1,0 +1,89 @@
+{
+  "texto": "Hello Jim,\nI Wake up 6am. Later, I take shower and Brush my hair and dress up. Later, I go to the mess hall and eat Brew with butter and tea. After that, Practice sport with my friends, I love run in the Military Academy. After that, study in the library at 7pm. Later, I go speed in my bed in the barracks at 8pm.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 65,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.65,
+    "estado_extension": "below_80_percent",
+    "vocabulario_encontrado": [
+      "wake up",
+      "study",
+      "barracks",
+      "mess hall",
+      "library"
+    ],
+    "tiene_saludo": true,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Organization: system 2.5 -> teacher 3 (Reason: 'Hi Jim!' is an informal but valid greeting; no penalty for format.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-1"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 1.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 1.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      }
+    ],
+    "mediana": {
+      "Content": 1.0,
+      "Organization": 3.0,
+      "Language": 3.0
+    },
+    "rango": {
+      "Content": 2.0,
+      "Organization": 0.0,
+      "Language": 0.0
+    },
+    "criterios_en_desacuerdo": [
+      "Content"
+    ],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The text mentions part of the daily routine (\"Wake up 6am\", \"take shower and Brush my hair and dress up\", \"go to the mess hall and eat Brew with butter and tea\"), which covers the first essential point. For the second essential point, it mentions activities like sports and studying, but it does not state how often these activities are done, nor is frequency clear from the context. The accessory point regarding free time is not mentioned. The accessory point regarding opinion on whether life in the Military Academy is hard is not mentioned. The text is 65 words long, which is below 80% of the minimum expected length of 100 words. Because essential points are partially missing or underdeveloped and the text falls short of the length requirement, the target reader is only minimally informed: band 1.\nOrganization: The text follows the format of a reply to a message by including a greeting (\"Hello Jim,\") at the beginning. It uses basic linking words and time references (\"Later,\", \"After that,\", \"Later,\"), which connect the sentences. However, there is no ending. This matches band 3: text is connected using basic, high-frequency linking words. Score: 3.\nLanguage: The student uses everyday vocabulary reasonably appropriately, including some taught vocabulary from the course (wake up, brush my hair, mess hall, study, library, barracks). Simple grammatical forms are used with some degree of control, and meaning can generally be determined. However, there are noticeable errors such as missing subjects (\"Practice sport\", \"study in the library\"), missing articles (\"take shower\"), incorrect preposition use (\"go speed in my bed\"), and capitalization errors (\"Wake\", \"Brush\"). The range is limited and repetition occurs. Meaning is impeded at times due to missing elements and structural errors. This matches band 3: uses basic vocabulary reasonably appropriately and simple grammatical forms with some degree of control. Score: 3.\n\n## Target grammar\nThe student attempts to use the present simple with subjects in some sentences (\"I Wake up\", \"I go to the mess hall\"), but frequently omits subjects in subsequent clauses (\"take shower and Brush my hair and dress up\", \"Practice sport with my friends\", \"study in the library\"). Adverbs of frequency or frequency expressions are not used.\n\nScores: Content 1 | Organization 3 | Language 3",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "caso_dudoso",
+    "motivo": "desacuerdo",
+    "razon": "The assessment runs disagree on: Content (runs differ by 2.0 bands)."
+  },
+  "duracion_s": 5.6
+}

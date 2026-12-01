@@ -1,0 +1,94 @@
+{
+  "texto": "get up at 5:45 A.M. a take shower, get dressed, after that form up in the alpatacal cordid and go to the mess hall where the cadet have a breakfast. After I go to classroom where have classes at 8.00. Then, form up at 1.00 for mess hall to have lunch with the company. Then do sports or classes from 15.00 to 18.00. In the night, go to barracks and sleep.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 71,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.71,
+    "estado_extension": "below_80_percent",
+    "vocabulario_encontrado": [
+      "get dressed",
+      "form up",
+      "have lunch",
+      "do sports",
+      "barracks",
+      "mess hall",
+      "classroom",
+      "cadet"
+    ],
+    "tiene_saludo": false,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "missing_greeting",
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Organization: system 2.5 -> teacher 3 (Reason: 'Hi Jim!' is an informal but valid greeting; no penalty for format.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-1"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 3.0,
+        "Organization": 2.5,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 2.5,
+        "Language": 3.0
+      },
+      {
+        "Content": 2.0,
+        "Organization": 2.5,
+        "Language": 2.0
+      }
+    ],
+    "mediana": {
+      "Content": 3.0,
+      "Organization": 2.5,
+      "Language": 3.0
+    },
+    "rango": {
+      "Content": 1.0,
+      "Organization": 0.0,
+      "Language": 1.0
+    },
+    "criterios_en_desacuerdo": [
+      "Content",
+      "Language"
+    ],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student describes the daily routine from waking up to sleeping, covering essential point 1 (daily routine). For essential point 2 (activities and how often), the text mentions activities like forming up, going to classes, having lunch, and doing sports, but frequency is not specified through adverbs, expressions, or clear context, leaving this point partially addressed. Accessory point 3 (free time) is omitted. Accessory point 4 (opinion: is life in the Military Academy hard?) is also omitted. The text is 71 words long, which is below 80% of the minimum expected length of 100 words. Because essential points are not fully developed and an accessory point plus the opinion are missing, the target reader is on the whole informed. This corresponds to band 3.\nOrganization: The text is connected using basic linking words and time references (\"after that\", \"After\", \"Then\", \"In the night\"). Punctuation and simple connectors serve to link the sequence of the day. However, there is no greeting, which lowers Organization by half a band. This corresponds to band 2.5 (text is connected using basic linking words, but the missing greeting reduces the score).\nLanguage: The student uses everyday vocabulary reasonably appropriately, including taught vocabulary such as \"get dressed\", \"form up\", \"mess hall\", \"classroom\", \"barracks\", and \"cadet\". Simple grammatical forms are used with some degree of control, but there are frequent missing subjects (\"get up at 5:45 A.M.\", \"a take shower\", \"where have classes\", \"go to barracks\"), article errors (\"a take shower\"), and spelling errors (\"cordid\" for courtyard). Meaning can still be determined. This corresponds to band 3.\n\n## Target grammar\nThe student attempts to use the present simple for routines (\"go to classroom where have classes at 8.00\", \"do sports or classes from 15.00 to 18.00\"), but lacks control because subjects are consistently omitted in clauses (\"get up at 5:45 A.M. a take shower, get dressed\", \"In the night, go to barracks and sleep\"). No adverbs of frequency are used.\n\nScores: Content 3 | Organization 2.5 | Language 3",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "caso_dudoso",
+    "motivo": "desacuerdo",
+    "razon": "The assessment runs disagree on: Content (runs differ by 1.0 bands), Language (runs differ by 1.0 bands)."
+  },
+  "duracion_s": 43.0
+}

@@ -5,7 +5,7 @@ de la profesora (su corrección habitual, antes de los criterios escritos).
 Para cada texto ejecuta procesar_texto (que no guarda nada en las memorias) y registra:
 puntajes de cada corrida, propuesta, desacuerdos, acción del planner, errores y tiempo.
 
-Los resultados se guardan en evidence/stage2/<modelo>_<versión>_<fecha-hora>/:
+Los resultados se guardan en evidence/stage3/<modelo>_<versión>_<fecha-hora>/:
 - un archivo .json por texto, con la evaluación completa y su justificación;
 - resumen.md, con las tablas y las métricas.
 
@@ -28,7 +28,7 @@ from agent.rag.retrieval import get_field
 from agent.rag.checks import get_section
 
 EVALUATION_DIR = BASE_DIR / "evaluation"
-EVIDENCE_DIR = BASE_DIR / "evidence" / "stage2"
+EVIDENCE_DIR = BASE_DIR / "evidence" / "stage3"
 CRITERIOS = ["Content", "Organization", "Language"]
 CADETE_EVALUACION = "EVAL"   # sin historial: la evaluación no depende de la memoria de largo plazo
 

@@ -1,0 +1,95 @@
+{
+  "texto": "Hi Jim,\nI wake up at 6.00 am, I take a shower and dress up for line up in the Alpatacal Courtyard and take breakfast in the mess hall. After that, I have classes from 8.00 to 1300. Then, I line up in the Alpatacal Courtyard and have lunch in the Mess Hall. Then, I go to the classroom and have lessons. After that, I go to the Alpatacal Courtyard and have dinner. Next, I study in the library and go to bed in the barracks at 10.00 pm.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 89,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.89,
+    "estado_extension": "below_minimum",
+    "vocabulario_encontrado": [
+      "wake up",
+      "line up",
+      "have lunch",
+      "have dinner",
+      "study",
+      "barracks",
+      "mess hall",
+      "alpatacal courtyard",
+      "classroom",
+      "library"
+    ],
+    "tiene_saludo": true,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Language: system 4.5 -> teacher 3 (Reason: Few errors, but the same basic structures are repeated throughout; limited range corresponds to band 3, not 5.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-3"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 3.0,
+        "Language": 4.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 5.0,
+        "Language": 5.0
+      }
+    ],
+    "mediana": {
+      "Content": 3.0,
+      "Organization": 3.0,
+      "Language": 4.0
+    },
+    "rango": {
+      "Content": 0.0,
+      "Organization": 2.0,
+      "Language": 2.0
+    },
+    "criterios_en_desacuerdo": [
+      "Organization",
+      "Language"
+    ],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student addresses the daily routine in detail, moving from waking up (\"I wake up at 6.00 am\") through classes and meals to going to bed (\"go to bed in the barracks at 10.00 pm\"), which covers the first essential point. For activities and frequency, the routine is described as a daily occurrence, making frequency clear from context, thus covering the second essential point. However, the student does not mention free time (accessory point) and completely omits the opinion point on whether life in the Military Academy is hard (accessory point). The text is 89 words, which is 89% of the minimum expected length (100 words), so it reaches the 80% threshold required for higher scores. Since all essential points are answered, the target reader is on the whole informed: band 3.\nOrganization: The text follows the expected format of a reply to a message by including a greeting (\"Hi Jim\") and is well structured chronologically. Sentences are connected using basic linking words and time references (\"After that\", \"Then\", \"Next\"), making the text coherent and easy to follow. This matches band 3.\nLanguage: The student uses a solid range of taught vocabulary correctly, including \"wake up\", \"line up\", \"Alpatacal Courtyard\", \"mess hall\", \"classes\", \"classroom\", \"library\", and \"barracks\". Simple grammatical forms (present simple) are used with a good degree of control, with subjects present and verbs correctly formed (\"I wake up\", \"I have classes\", \"I study\"). There are minor mechanical errors such as spelling \"Courtyard\" as \"Courtyard\" (which is actually correct here, but \"dress up\" is slightly unnatural compared to \"get dressed\"), but meaning is never hindered. The text demonstrates everyday vocabulary and simple structures used with good control, reaching band 4.\n\n## Target grammar\nThe student controls the present simple tense well to describe routine actions, with correct subject-verb structures such as \"I wake up at 6.00 am, I take a shower\" and \"I have classes from 8.00 to 1300.\"\n\nScores: Content 3 | Organization 3 | Language 4",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "caso_dudoso",
+    "motivo": "desacuerdo",
+    "razon": "The assessment runs disagree on: Organization (runs differ by 2.0 bands), Language (runs differ by 2.0 bands)."
+  },
+  "duracion_s": 8.7
+}

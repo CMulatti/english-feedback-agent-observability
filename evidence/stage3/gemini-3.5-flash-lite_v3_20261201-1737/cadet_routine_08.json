@@ -1,0 +1,89 @@
+{
+  "texto": "Hello Jim,\nMy routine in the Academy starts very early in the morning. Every day, I wake up at 06:00 am. I take a fast shower, then I put on my army combat uniform and go to the Alpatacal Courtyard for line up with my comrades. We have to go to breakfast in the mess hall at about 06:40 am. After that, I have classes from 8 am until 1 pm. I'm very tired during the day but later I have lunch and athletics. I love it so much. After that, in the afternoon we go to the mess hall again for dinner. Finally, I have to go to study one more time until the night. Later we have to form up in the formation are and listen the instructions of my lieutenant or brigadier and go to sleep in the barracks. Tomorrow is a new day again.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 148,
+    "min_palabras": 100,
+    "porcentaje_minimo": 1.48,
+    "estado_extension": "within_or_above",
+    "vocabulario_encontrado": [
+      "wake up",
+      "form up",
+      "line up",
+      "have lunch",
+      "study",
+      "barracks",
+      "mess hall",
+      "alpatacal courtyard",
+      "army combat uniform"
+    ],
+    "tiene_saludo": true,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": []
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Language: system 4.5 -> teacher 3 (Reason: Few errors, but the same basic structures are repeated throughout; limited range corresponds to band 3, not 5.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-3"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 5.0,
+        "Organization": 5.0,
+        "Language": 5.0
+      },
+      {
+        "Content": 5.0,
+        "Organization": 5.0,
+        "Language": 5.0
+      },
+      {
+        "Content": 5.0,
+        "Organization": 5.0,
+        "Language": 5.0
+      }
+    ],
+    "mediana": {
+      "Content": 5.0,
+      "Organization": 5.0,
+      "Language": 5.0
+    },
+    "rango": {
+      "Content": 0.0,
+      "Organization": 0.0,
+      "Language": 0.0
+    },
+    "criterios_en_desacuerdo": [],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student addresses all essential and accessory points of the task sheet. Point 1 (daily routine) is thoroughly covered from waking up at 06:00 am to going to sleep in the barracks. Point 2 (activities and how often) is answered through the use of frequency expressions like \"Every day\" framing the routine, alongside specific activities. Point 3 (free time) is touched upon through athletics and the mention of daily activities. Point 4 (opinion: is life in the Military Academy hard?) is addressed implicitly and explicitly by stating \"My routine in the Academy starts very early\", \"I'm very tired during the day\", and \"I have to go to study one more time\". The text length (148 words) easily meets the expected minimum. The target reader is fully informed, which corresponds to band 5.\nOrganization: The text follows the expected format by starting with a proper greeting (\"Hello Jim\"). It is well-connected using a range of basic linking words and time references (\"Every day\", \"then\", \"After that\", \"later\", \"Finally\"). Punctuation and sentence boundaries are handled well, making the text coherent and easy to follow. This matches band 5.\nLanguage: The student uses present simple consistently and accurately (\"I wake up\", \"I put on\", \"I have classes\", \"we have to form up\"), and correctly uses the time expression \"Every day\". There is a good range of taught vocabulary used appropriately (\"wake up\", \"army combat uniform\", \"Alpatacal Courtyard\", \"line up\", \"mess hall\", \"form up\", \"barracks\", \"brigadier\", \"lieutenant\"). Minor errors are present (\"for line up\" instead of \"to line up\", spelling of \"are\" instead of \"area\", \"listen the instructions\" missing \"to\"), but meaning is always clear and a good degree of grammatical control is shown. This matches band 5.\n\n## Target grammar\nThe student demonstrates good control of the present simple tense and time expressions. Examples from the text include: \"Every day, I wake up at 06:00 am\", \"I put on my army combat uniform\", and \"I have classes from 8 am until 1 pm\".\n\nScores: Content 5 | Organization 5 | Language 5",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "revision_rapida",
+    "motivo": "estandar",
+    "razon": "Standard case within the criteria."
+  },
+  "duracion_s": 6.9
+}

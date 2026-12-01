@@ -1,0 +1,90 @@
+{
+  "texto": "Hello Jim,\nI Wake up 6am. Later, I take shower and Brush my hair and dress up. Later, I go to the mess hall and eat Brew with butter and tea. After that, Practice sport with my friends, I love run in the Military Academy. After that, study in the library at 7pm. Later, I go speed in my bed in the barracks at 8pm.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 65,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.65,
+    "estado_extension": "below_80_percent",
+    "vocabulario_encontrado": [
+      "wake up",
+      "study",
+      "barracks",
+      "mess hall",
+      "library"
+    ],
+    "tiene_saludo": true,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Organization: system 2.5 -> teacher 3 (Reason: 'Hi Jim!' is an informal but valid greeting; no penalty for format.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-1"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 1.0,
+        "Organization": 3.0,
+        "Language": 2.0
+      },
+      {
+        "Content": 1.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      },
+      {
+        "Content": 2.0,
+        "Organization": 3.0,
+        "Language": 3.0
+      }
+    ],
+    "mediana": {
+      "Content": 1.0,
+      "Organization": 3.0,
+      "Language": 3.0
+    },
+    "rango": {
+      "Content": 1.0,
+      "Organization": 0.0,
+      "Language": 1.0
+    },
+    "criterios_en_desacuerdo": [
+      "Content",
+      "Language"
+    ],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student mentions waking up (\"I Wake up 6am\") and eating (\"eat Brew with butter and tea\"), covering parts of the daily routine, but the rest of the schedule is incomplete and jumps straight to afternoon/evening activities without describing morning classes or formation. The second essential point about activities and how often is partially answered by mentioning practicing sport, but no frequency is given. Free time and the opinion on whether life in the Military Academy is hard are omitted. Two essential points are missing or poorly communicated. The text is 65 words long, which is below 80% of the minimum expected length of 100 words. The reader is only minimally informed: band 1.\nOrganization: The text includes a valid greeting (\"Hello Jim\") and follows the format of a reply, though there is no ending. It is connected using basic linking words and sequence markers (\"Later\", \"After that\"), which are repeated but serve to link the short sentences together. Punctuation is generally used to separate clauses. This matches band 3: connected using basic, high-frequency linking words.\nLanguage: The student uses everyday vocabulary reasonably appropriately and includes some taught vocabulary (\"mess hall\", \"library\", \"barracks\", \"Military Academy\"). Simple grammatical forms are used, but with limited control: there are missing subjects (\"Practice sport\", \"study in the library\"), missing articles and prepositions (\"take shower\", \"go speed in my bed\"), capitalisation errors (\"Wake\", \"Brush\"), and spelling or vocabulary errors (\"Brew\" instead of bread, \"go speed\" instead of go to sleep). Errors are noticeable and occasionally impede meaning, but the basic message can still be determined. This matches band 3: uses basic vocabulary reasonably appropriately and simple grammatical forms with some degree of control.\n\n## Target grammar\nThe student attempts the present simple and sequence connectors, but struggles with subject omission and verb forms, writing \"Practice sport with my friends\" and \"study in the library\" without subjects, and \"I Wake up 6am\" instead of using a preposition of time.\n\nScores: Content 1 | Organization 3 | Language 3",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "caso_dudoso",
+    "motivo": "desacuerdo",
+    "razon": "The assessment runs disagree on: Content (runs differ by 1.0 bands), Language (runs differ by 1.0 bands)."
+  },
+  "duracion_s": 40.8
+}

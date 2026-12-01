@@ -1,0 +1,91 @@
+{
+  "texto": "get up at 5:45 A.M. a take shower, get dressed, after that form up in the alpatacal cordid and go to the mess hall where the cadet have a breakfast. After I go to classroom where have classes at 8.00. Then, form up at 1.00 for mess hall to have lunch with the company. Then do sports or classes from 15.00 to 18.00. In the night, go to barracks and sleep.",
+  "task_id": "cadet_routine",
+  "cadete_id": "EVAL",
+  "revision": {
+    "palabras": 71,
+    "min_palabras": 100,
+    "porcentaje_minimo": 0.71,
+    "estado_extension": "below_80_percent",
+    "vocabulario_encontrado": [
+      "get dressed",
+      "form up",
+      "have lunch",
+      "do sports",
+      "barracks",
+      "mess hall",
+      "classroom",
+      "cadet"
+    ],
+    "tiene_saludo": false,
+    "palabras_espanol": [],
+    "proporcion_espanol": 0.0,
+    "es_ingles": true,
+    "instrucciones_sospechosas": false,
+    "debilidades": [
+      "missing_greeting",
+      "below_length"
+    ]
+  },
+  "historial": [],
+  "progreso": {
+    "tiene_historial": false,
+    "debilidades_superadas": [],
+    "debilidades_persistentes": []
+  },
+  "recomendaciones": [],
+  "evaluado": true,
+  "correcciones_usadas": [
+    {
+      "contenido": "cadet_routine · Content: system 3 -> teacher 4 (Reason: Frequency is clear from context ('Every day' frames the whole routine); the essential point is answered.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-2"
+    },
+    {
+      "contenido": "cadet_routine · Organization: system 2.5 -> teacher 3 (Reason: 'Hi Jim!' is an informal but valid greeting; no penalty for format.) · Weaknesses: below_length",
+      "fuente": "caso",
+      "referencia": "mock-1"
+    }
+  ],
+  "evaluacion": {
+    "corridas": [
+      {
+        "Content": 3.0,
+        "Organization": 2.5,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 2.5,
+        "Language": 3.0
+      },
+      {
+        "Content": 3.0,
+        "Organization": 2.5,
+        "Language": 3.0
+      }
+    ],
+    "mediana": {
+      "Content": 3.0,
+      "Organization": 2.5,
+      "Language": 3.0
+    },
+    "rango": {
+      "Content": 0.0,
+      "Organization": 0.0,
+      "Language": 0.0
+    },
+    "criterios_en_desacuerdo": [],
+    "corridas_validas": 3,
+    "justificacion": "## Justification\nContent: The student describes the daily routine from waking up to sleeping, covering the main parts of the day. Essential content point 1 (Daily routine) is answered. Essential content point 2 (Activities and how often) is not answered because no frequency expression or indication of how often activities happen is included. Accessory point 3 (Free time) is not mentioned. Accessory point 4 (Opinion: is life in the Military Academy hard?) is missing. The text is 71 words long, which is below 80% of the minimum expected length of 100 words (71% of the minimum), preventing it from reaching band 5. Since essential point 2 is missing and the other points are partially communicated, the reader is on the whole informed: band 3.\nOrganization: The text is connected using basic, high-frequency linking words and time references (\"after that\", \"After\", \"Then\", \"In the night\"). However, there is no greeting, which lowers the score by half a band. The text fully meets band 3 and shows some features of band 2, but the lack of a greeting brings it down to 2.5.\nLanguage: The student uses basic everyday vocabulary and includes taught vocabulary from the course (form up, mess hall, cadet, classroom, company, barracks). Simple grammatical forms are used with some degree of control. There are noticeable errors such as missing subjects (\"get up\", \"take shower\", \"where have classes\", \"go to barracks\"), spelling mistakes (\"cordid\"), and missing articles (\"a take shower\" instead of \"take a shower\"). Meaning can still be determined. This matches band 3.\n\n## Target grammar\nThe student uses present simple forms with limited control due to omitted subjects in almost every clause (e.g., \"get up at 5:45 A.M.\", \"take shower\", \"go to classroom\"). Frequency is not expressed using the target grammar.\n\nScores: Content 3 | Organization 2.5 | Language 3",
+    "modelo": "gemini-3.5-flash-lite",
+    "version_prompt": "v3",
+    "errores": []
+  },
+  "accion": {
+    "tipo": "priorizar_revision",
+    "motivo": "puntaje_bajo",
+    "razon": "Total score 8.5 is below 9 out of 15."
+  },
+  "duracion_s": 12.7
+}
