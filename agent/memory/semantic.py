@@ -12,6 +12,7 @@ import json
 from functools import lru_cache
 
 from config import settings
+from agent.observability import registrar_span
 
 
 @lru_cache
@@ -95,12 +96,13 @@ def indexar_casos_previos():
 
 # ---------- Búsqueda ----------
 
+@registrar_span("retriever", "memoria")
 def buscar_criterios(consulta, k=None):
     resultados = obtener_coleccion("criterios").similarity_search(consulta, k=k or settings.K_RESULTADOS)
     return [{"contenido": d.page_content, "fuente": d.metadata["fuente"],
              "referencia": d.metadata["referencia"]} for d in resultados]
 
-
+@registrar_span("retriever", "memoria")
 def buscar_casos(consulta, task_id=None, solo_ajustados=False, k=None):
     """Busca casos parecidos. Si se indica task_id, solo busca dentro de esa tarea."""
     condiciones = []

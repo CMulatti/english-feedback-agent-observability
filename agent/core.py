@@ -23,6 +23,7 @@ from agent.tools.consultar_historial import consultar_historial
 from agent.tools.evaluar_texto import evaluar_texto
 from agent.tools.guardar_evaluacion import guardar_evaluacion
 from agent.tools.generar_retroalimentacion import generar_retroalimentacion, calcular_progreso
+from agent.observability import registrar_evento, trazar
 
 
 def buscar_correcciones(texto, task_id):
@@ -38,6 +39,12 @@ def buscar_correcciones(texto, task_id):
         return []
 
 
+def resumir_propuesta(resultado):
+    """Texto que queda en el span raíz: la acción del planner (o el error)."""
+    return (resultado.get("accion") or {}).get("tipo") or resultado.get("error", "")
+
+
+@trazar("evaluacion", resumen=resumir_propuesta)
 def procesar_texto(texto, task_id, cadete_id):
     """Ejecuta el flujo hasta la propuesta. No guarda nada: eso ocurre al confirmar."""
     resultado = {"texto": texto, "task_id": task_id, "cadete_id": cadete_id}
@@ -72,7 +79,7 @@ def procesar_texto(texto, task_id, cadete_id):
     return {**resultado, "evaluado": True, "correcciones_usadas": correcciones,
             "evaluacion": evaluacion, "accion": asdict(accion)}
 
-
+@trazar("confirmacion", resumen=lambda r: "error" if "error" in r["guardado"] else "guardado")
 def confirmar_evaluacion(resultado, puntajes_finales, razones):
     """Guarda la evaluación confirmada y genera la retroalimentación con los puntajes finales."""
     evaluacion = resultado["evaluacion"]

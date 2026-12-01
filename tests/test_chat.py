@@ -53,8 +53,10 @@ def test_memoria_descarta_los_mensajes_antiguos():
 
 def test_el_chat_queda_registrado():
     responder("Hello", MemoriaConversacion(), llm=modelo(AIMessage(content="Hi!")))
-    assert obtener_eventos(limite=1)[0]["nombre"] == "chat"
-
+    raiz, llamada = obtener_eventos(limite=2)          # el más reciente primero
+    assert raiz["nombre"] == "pregunta_chat" and raiz["tipo"] == "raiz"
+    assert llamada["nombre"] == "chat" and llamada["span_padre_id"] == raiz["span_id"]
+    assert llamada["detalle"].startswith("pasos: 1")
 
 def test_preguntas_sugeridas_segun_el_momento():
     assert "Explain the criteria for Organization" in preguntas_sugeridas()

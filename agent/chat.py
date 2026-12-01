@@ -23,6 +23,7 @@ from agent.observability import registrar_evento
 from agent.tools.consultar_tarea import consultar_tarea
 from agent.tools.consultar_historial import consultar_historial
 from agent.tools.buscar_contexto import buscar_contexto
+from agent.observability import registrar_evento, trazar
 
 TOOLS_CHAT = [consultar_tarea, consultar_historial, buscar_contexto]
 MAX_PASOS = 10   # límite de pasos del ciclo, para que el agente no entre en un ciclo infinito
@@ -106,6 +107,7 @@ def describir_tools_usadas(mensajes):
     return descripciones
 
 
+@trazar("pregunta_chat", resumen=lambda r: "tools: " + ", ".join(r["tools_usadas"]))
 def responder(pregunta, memoria, evaluacion_actual=None, llm=None):
     """
     Responde una pregunta del profesor. Devuelve la respuesta y las tools que el agente usó,
@@ -136,12 +138,13 @@ def responder(pregunta, memoria, evaluacion_actual=None, llm=None):
     nuevos = resultado["messages"][len(mensajes):]
     respuesta = nuevos[-1].text
     tools_usadas = describir_tools_usadas(nuevos)
+    pasos = sum(1 for m in nuevos if isinstance(m, AIMessage))   # veces que el modelo respondió o eligió una tool
 
     # Registro: tokens sumados de todos los pasos del agente
     entrada = sum((getattr(m, "usage_metadata", None) or {}).get("input_tokens", 0) for m in nuevos)
     salida = sum((getattr(m, "usage_metadata", None) or {}).get("output_tokens", 0) for m in nuevos)
     registrar_evento("llm", "chat", "ok", int((time.time() - inicio) * 1000), nombre_modelo(llm),
-                     entrada, salida, detalle="tools: " + ", ".join(tools_usadas))
+                     entrada, salida, detalle=f"pasos: {pasos} | tools: " + ", ".join(tools_usadas))
 
     memoria.agregar(pregunta, respuesta)
     return {"respuesta": respuesta, "tools_usadas": tools_usadas}

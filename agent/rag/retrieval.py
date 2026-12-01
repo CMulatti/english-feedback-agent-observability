@@ -10,7 +10,7 @@ necesaria para evaluar el texto de un estudiante en una tarea específica.
 """
 
 from config.settings import DATA_DIR
-
+from agent.observability import registrar_span
 
 def read_file(path):
     """Lee un archivo de texto y devuelve su contenido como string."""
@@ -75,6 +75,7 @@ def load_samples(task_id):
     return samples
 
 
+@registrar_span("retriever", "rag")
 def retrieve_context(task_id):
     """Reúne todo lo que el LLM necesita para evaluar un texto de esta tarea."""
     task = load_task(task_id)
