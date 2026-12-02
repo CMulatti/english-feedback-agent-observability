@@ -138,7 +138,7 @@ Los eventos anteriores a esta etapa se conservan, sin traza: las columnas nuevas
 | # | Métrica | Cómo se calcula | Fuente | Referencia |
 |---|---|---|---|---|
 | 1 | **Latencia** | p50, p95 y máximo por evaluación, por llamada al modelo y por pregunta del chat. Reparto entre modelo, búsquedas y nuestro código | Spans | Meta del proyecto: < 90 s por evaluación |
-| 2 | **Tokens y costo** | Tokens por evaluación, relación entrada/salida y costo estimado | Spans `llm` | Apuntes de clase: relación sana entre 4:1 y 6:1 |
+| 2 | **Tokens y costo** | Tokens por evaluación, relación entrada/salida y costo estimado | Spans `llm` | Según ejemplos estudiados en clase: relación sana entre 4:1 y 6:1 |
 | 3 | **Precisión** | Agente frente a la profesora en `evaluation/`, por run, versión y día; puntajes ajustados por el profesor al confirmar | `evidence/` y `agent.db` | Meta del proyecto: ≥ 70% a 0,5 banda o menos |
 | 4 | **Consistencia** | Textos con desacuerdo de 1 banda o más entre los tres runs. Rango promedio por criterio | `evidence/` y `agent.db` | Métrica propia |
 | 5 | **Errores y derivación** | Errores del modelo y de las tools por tipo, errores resueltos por reintentos, acciones del planner | Spans | Según ejemplos estudiados en clase: alerta de tools > 2,5% ; de escalamiento > 8% |
