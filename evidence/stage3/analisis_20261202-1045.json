@@ -1,0 +1,185 @@
+{
+  "generado": "2026-12-02T10:45:19",
+  "datos": {
+    "eventos": 351,
+    "eventos_con_traza": 230,
+    "evaluaciones_confirmadas": 6,
+    "ejecuciones_evaluation": 7
+  },
+  "resumen": {
+    "latencia_p50_s": 7.909,
+    "latencia_p95_s": 40.9733,
+    "tokens_por_evaluacion": 16906.8421,
+    "relacion_entrada_salida": 11.2945,
+    "a_medio_punto": 0.7639,
+    "tasa_desacuerdo": 0.5,
+    "tasa_error_llm": 0.0388,
+    "tasa_ajuste_profesor": 0.1667
+  },
+  "latencia": {
+    "evaluacion": {
+      "n": 19,
+      "p50": 7.909,
+      "p95": 40.9733,
+      "max": 42.956
+    },
+    "derivada": {
+      "n": 4,
+      "p50": 0.0085,
+      "p95": 0.0183,
+      "max": 0.02
+    },
+    "chat": {
+      "n": 7,
+      "p50": 2.718,
+      "p95": 3.1723,
+      "max": 3.214
+    },
+    "llamada_modelo": {
+      "n": 93,
+      "p50": 2.549,
+      "p95": 21.3524,
+      "max": 39.836
+    },
+    "reparto": {
+      "modelo": 0.8719,
+      "busqueda": 0.1172,
+      "resto": 0.0109
+    }
+  },
+  "arranque_en_frio": {
+    "primera_ms": 5435.0,
+    "siguientes_ms": 25.5,
+    "sesiones": 5
+  },
+  "llamadas_lentas": {
+    "umbral_s": 10,
+    "total": 93,
+    "lentas": 8,
+    "tasa": 0.086
+  },
+  "tokens": {
+    "entrada_por_evaluacion": 15467.6842,
+    "salida_por_evaluacion": 1439.1579,
+    "llamadas_por_evaluacion": 3.0,
+    "relacion_entrada_salida": 11.2945,
+    "costo_usd_por_evaluacion": 0.0025,
+    "por_componente": [
+      {
+        "nombre": "chat",
+        "tokens_entrada": 71604.0,
+        "tokens_salida": 3042.0
+      },
+      {
+        "nombre": "evaluar_texto",
+        "tokens_entrada": 480180.0,
+        "tokens_salida": 44771.0
+      },
+      {
+        "nombre": "generar_retroalimentacion",
+        "tokens_entrada": 15537.0,
+        "tokens_salida": 2417.0
+      }
+    ]
+  },
+  "precision_por_version": [
+    {
+      "version": "v2",
+      "dia": "2026-11-06",
+      "ejecuciones": 1,
+      "dentro_del_rango": 0.3333,
+      "a_medio_punto": 0.6667,
+      "diferencia_promedio": 0.7083
+    },
+    {
+      "version": "v3",
+      "dia": "2026-11-06",
+      "ejecuciones": 3,
+      "dentro_del_rango": 0.6389,
+      "a_medio_punto": 0.8056,
+      "diferencia_promedio": 0.3472
+    },
+    {
+      "version": "v3",
+      "dia": "2026-12-01",
+      "ejecuciones": 3,
+      "dentro_del_rango": 0.5278,
+      "a_medio_punto": 0.7222,
+      "diferencia_promedio": 0.5
+    }
+  ],
+  "ajustes_del_profesor": {
+    "puntajes": 18,
+    "ajustados": 3,
+    "tasa": 0.1667,
+    "por_criterio": [
+      {
+        "criterio": "Content",
+        "puntajes": 6,
+        "subio": 0,
+        "bajo": 0
+      },
+      {
+        "criterio": "Language",
+        "puntajes": 6,
+        "subio": 1,
+        "bajo": 0
+      },
+      {
+        "criterio": "Organization",
+        "puntajes": 6,
+        "subio": 1,
+        "bajo": 1
+      }
+    ]
+  },
+  "consistencia": {
+    "textos": 34,
+    "con_desacuerdo": 17,
+    "tasa": 0.5,
+    "rango_por_criterio": {
+      "Content": 0.2059,
+      "Language": 0.6618,
+      "Organization": 0.5147
+    }
+  },
+  "errores": {
+    "llamadas_llm": 129,
+    "tasa_error_llm": 0.0388,
+    "por_tipo": {
+      "overloaded": 4,
+      "feedback_check_failed": 1
+    },
+    "llamadas_tool": 145,
+    "tasa_error_tool": 0.0069,
+    "errores_sin_traza": 4,
+    "trazas_con_errores_llm": 0,
+    "trazas_recuperadas": 0
+  },
+  "derivacion": {
+    "evaluaciones": 23,
+    "acciones": {
+      "caso_dudoso": 10,
+      "revision_rapida": 8,
+      "escalar_profesor": 4,
+      "priorizar_revision": 1
+    },
+    "tasa_escalar": 0.1739,
+    "tasa_caso_dudoso": 0.4348
+  },
+  "chat": {
+    "preguntas": 21,
+    "preguntas_con_traza": 7,
+    "tools": {
+      "consultar_historial": 7,
+      "buscar_contexto": 2,
+      "consultar_tarea": 1
+    },
+    "pasos": {
+      "n": 7,
+      "p50": 2.0,
+      "p95": 2.0,
+      "max": 2.0
+    }
+  }
+}

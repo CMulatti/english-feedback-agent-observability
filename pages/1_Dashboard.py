@@ -48,7 +48,6 @@ MODELOS = {
 }
 
 # ---------- Colores de los gráficos ----------
-# Todos en un solo lugar (cumplen el papel de una hoja de estilos para los gráficos)
 
 ROJO = "#dc2626"                # metas, umbrales y valores fuera de rango
 COLORES_PARTE = {"modelo": "#ea580c", "búsqueda": "#16a34a", "nuestro código": "#9ca3af"}
@@ -363,9 +362,9 @@ def pestana_trazas(eventos):
         st.info("Todavía no hay trazas.")
         return
 
-    # Una opción por traza: fecha · operación · duración · resultado. Se abre la evaluación más reciente.
-    opciones = {f"{r['fecha_hora']:%Y-%m-%d %H:%M:%S} · {r['nombre']} · {r['duracion_ms'] / 1000:.1f} s · "
-                f"{r['detalle'] or ''}": r["traza_id"] for _, r in raices.iterrows()}
+    # Una opción por traza: ID · fecha · operación · duración · resultado. Se abre la evaluación más reciente.
+    opciones = {f"{r['traza_id']} · {r['fecha_hora']:%Y-%m-%d %H:%M:%S} · {r['nombre']} · "
+                f"{r['duracion_ms'] / 1000:.1f} s · {r['detalle'] or ''}": r["traza_id"] for _, r in raices.iterrows()}
     nombres = list(raices["nombre"])
     inicial = nombres.index("evaluacion") if "evaluacion" in nombres else 0
     elegida = st.selectbox("Traza", list(opciones), index=inicial, help="La más reciente primero")
@@ -388,9 +387,11 @@ def pestana_trazas(eventos):
         tooltip=["nombre", "tipo", alt.Tooltip("segundos:Q", format=".2f"), "tokens_entrada", "tokens_salida",
                  "resultado", "tipo_error"]).properties(width=650, height=alto)
     st.altair_chart(alt.hconcat(nombres_spans, barras, spacing=0).configure_view(stroke=None))
-    st.caption("Cada barra es un span; la sangría indica su padre. El span raíz cubre toda la operación.")
-    st.dataframe(arbol[["nivel", "nombre", "tipo", "duracion_ms", "tokens_entrada", "tokens_salida",
-                        "resultado", "tipo_error", "detalle"]], hide_index=True, use_container_width=True)
+    st.caption(f"Traza {opciones[elegida]}. Cada barra es un span; la sangría indica su padre. "
+               "El span raíz cubre toda la operación.")
+    st.dataframe(arbol[["nivel", "nombre", "tipo", "span_id", "span_padre_id", "duracion_ms", "tokens_entrada",
+                        "tokens_salida", "resultado", "tipo_error", "detalle"]],
+                 hide_index=True, use_container_width=True)
 
 
 def pestana_chat(eventos):

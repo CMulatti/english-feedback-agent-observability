@@ -7,12 +7,17 @@ cuellos de botella, llamadas lentas, errores y derivaciones.
 Uso (desde la raíz del proyecto):
     python -m scripts.analizar_registros
 
-El informe se imprime y se guarda en evidence/stage3/analisis_<fecha-hora>.md.
+El informe se imprime y se guarda en evidence/stage3/ en dos formatos:
+- analisis_<fecha-hora>.md: para leer.
+- analisis_<fecha-hora>.json: los mismos números, para compararlos entre análisis o usarlos en otra herramienta.
 No llama al modelo ni modifica los datos. Los cálculos están en agent/metricas.py;
 aquí solo se escriben los resultados, una función por sección del informe.
 """
 
-from datetime import datetime
+import json
+from datetime import date, datetime
+
+import pandas as pd
 
 from config import settings
 from agent import metricas
@@ -20,7 +25,7 @@ from agent.chat import MAX_PASOS
 
 UMBRAL_LLAMADA_LENTA_S = 10
 
-# Metas del proyecto (alcance de la Etapa 2) y referencias de los valores usados en clase
+# Metas del proyecto (alcance de la Etapa 2) y referencias de los apuntes de clase
 META_LATENCIA_S = 90
 META_A_MEDIO_PUNTO = 0.70
 RELACION_SANA = (4, 6)              # entrada/salida entre 4:1 y 6:1
@@ -190,6 +195,56 @@ def seccion_chat(eventos):
             f"- Tools elegidas: {tools or '–'}", ""]
 
 
+# ---------- JSON ----------
+
+def a_json(valor):
+    """
+    Convierte los resultados de metricas.py a tipos que JSON entiende:
+    tablas de pandas → listas de filas, números de numpy → números de Python, NaN → null, fechas → texto.
+    """
+    if isinstance(valor, dict):
+        return {str(clave): a_json(v) for clave, v in valor.items()}
+    if isinstance(valor, (list, tuple)):
+        return [a_json(v) for v in valor]
+    if isinstance(valor, pd.DataFrame):
+        return a_json(valor.reset_index(drop=valor.index.name is None).to_dict(orient="records"))
+    if isinstance(valor, pd.Series):
+        return a_json(valor.to_dict())
+    if isinstance(valor, (datetime, date, pd.Timestamp)):
+        return valor.isoformat()
+    if hasattr(valor, "item"):                    # números de numpy (int64, float64, bool_)
+        valor = valor.item()
+    if isinstance(valor, float):
+        return None if pd.isna(valor) else round(valor, 4)
+    return valor
+
+
+def datos_json(eventos, evaluaciones, ejecuciones):
+    """Los mismos resultados del informe, como un diccionario listo para guardar en JSON."""
+    lentas = metricas.llamadas_lentas(eventos, UMBRAL_LLAMADA_LENTA_S)
+    tokens = metricas.tokens(eventos)
+    ajustes = metricas.ajustes_del_profesor(evaluaciones)
+    errores = metricas.errores(eventos)
+    return a_json({
+        "generado": datetime.now().isoformat(timespec="seconds"),
+        "datos": {"eventos": len(eventos), "eventos_con_traza": int(eventos["traza_id"].notna().sum()),
+                  "evaluaciones_confirmadas": len(evaluaciones),
+                  "ejecuciones_evaluation": ejecuciones["ejecucion"].nunique() if len(ejecuciones) else 0},
+        "resumen": metricas.resumen(eventos, evaluaciones, ejecuciones),
+        "latencia": metricas.latencia(eventos),
+        "arranque_en_frio": metricas.arranque_en_frio(eventos),
+        "llamadas_lentas": {"umbral_s": UMBRAL_LLAMADA_LENTA_S, "total": lentas["total"],
+                            "lentas": lentas["lentas"], "tasa": lentas["tasa"]},
+        "tokens": tokens,
+        "precision_por_version": metricas.precision_por_version(ejecuciones),
+        "ajustes_del_profesor": {clave: ajustes[clave] for clave in ("puntajes", "ajustados", "tasa", "por_criterio")},
+        "consistencia": metricas.consistencia(ejecuciones, evaluaciones),
+        "errores": {clave: v for clave, v in errores.items() if clave != "detalle"},
+        "derivacion": metricas.derivacion(eventos),
+        "chat": metricas.uso_del_chat(eventos),
+    })
+
+
 # ---------- Informe ----------
 
 def main():
@@ -210,9 +265,11 @@ def main():
     print(texto)
     carpeta = settings.BASE_DIR / "evidence" / "stage3"
     carpeta.mkdir(parents=True, exist_ok=True)
-    ruta = carpeta / f"analisis_{datetime.now():%Y%m%d-%H%M}.md"
-    ruta.write_text(texto, encoding="utf-8")
-    print(f"Informe guardado en {ruta}")
+    nombre = f"analisis_{datetime.now():%Y%m%d-%H%M}"
+    (carpeta / f"{nombre}.md").write_text(texto, encoding="utf-8")
+    datos = datos_json(eventos, evaluaciones, ejecuciones)
+    (carpeta / f"{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Informe guardado en {carpeta / nombre}.md y .json")
 
 
 if __name__ == "__main__":

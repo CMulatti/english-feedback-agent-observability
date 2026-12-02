@@ -146,6 +146,21 @@ def test_el_analisis_genera_el_informe(datos, monkeypatch, tmp_path, capsys):
     for seccion in ("## 1. Latencia", "## 2. Tokens", "## 3. Precisión", "## 4. Consistencia",
                     "## 5. Errores", "## Chat"):
         assert seccion in texto
+    # El mismo análisis en JSON, con los mismos números
+    datos = json.loads(informes[0].with_suffix(".json").read_text(encoding="utf-8"))
+    assert datos["datos"]["evaluaciones_confirmadas"] == 1
+    assert datos["latencia"]["evaluacion"]["n"] == 2
+    assert datos["derivacion"]["acciones"]["escalar_profesor"] == 1
+
+
+def test_exportar_registros_a_jsonl(datos, tmp_path):
+    from scripts.exportar_registros import exportar
+    destino = tmp_path / "eventos.jsonl"
+    cantidad = exportar(destino)
+    lineas = destino.read_text(encoding="utf-8").splitlines()
+    assert cantidad == len(lineas) == len(metricas.cargar_eventos())
+    primero = json.loads(lineas[0])
+    assert {"traza_id", "span_id", "span_padre_id", "tipo", "duracion_ms"} <= set(primero)
 
 
 def test_el_historial_ficticio_no_cuenta(datos):
