@@ -82,7 +82,7 @@ flowchart LR
     App["App<br/>evaluar, confirmar, chat"] -->|"trazas"| Eventos[("eventos.db<br/>trazas y spans")]
     App -->|"al confirmar"| Agent[("agent.db<br/>puntaje propuesto y final")]
     Runs["evaluate_agent.py<br/>textos de evaluation/"] -->|"trazas"| Eventos
-    Runs -->|"resultados por run"| Evidence[("evidence/<br/>agente vs. profesora")]
+    Runs -->|"resultados por run"| Evidence[("evidence/<br/>agente vs. docente")]
 
     Eventos --> Metricas["metricas.py<br/>las cinco métricas"]
     Agent --> Metricas
