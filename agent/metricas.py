@@ -20,6 +20,7 @@ import pandas as pd
 
 from config import settings
 from agent.observability import crear_tabla_eventos
+from agent.memory.long_term import crear_tablas
 
 CRITERIOS = ["Content", "Organization", "Language"]
 
@@ -45,8 +46,8 @@ def cargar_evaluaciones(ruta=None, incluir_ficticias=False):
     El historial de la demo creado por scripts/seed_data.py tiene modelo = "mock": sus corridas
     y ajustes son aleatorios, así que se excluye de las métricas salvo que se pida.
     """
-    ruta = ruta or settings.DB_PATH
-    with sqlite3.connect(ruta) as conexion:
+    crear_tablas()                        # si todavía no hay evaluaciones, crea la tabla vacía
+    with sqlite3.connect(ruta or settings.DB_PATH) as conexion:
         evaluaciones = pd.read_sql_query("SELECT * FROM evaluaciones ORDER BY id", conexion)
     if not incluir_ficticias:
         evaluaciones = evaluaciones[evaluaciones["modelo"] != "mock"].reset_index(drop=True)
@@ -178,6 +179,30 @@ def desglose_por_traza(eventos, nombre="evaluacion"):
     return pd.DataFrame(filas)
 
 
+def arbol_de_traza(eventos, traza_id):
+    """
+    Los spans de una traza ordenados como árbol: primero el padre y debajo sus hijos.
+    La columna 'nivel' indica la profundidad (0 = raíz), para dibujarlo con sangría.
+    Los hijos se registran antes que el padre (el padre termina último), por eso se reordena.
+    """
+    spans = eventos[eventos["traza_id"] == traza_id]
+    hijos = {}
+    for _, span in spans.iterrows():
+        padre = None if pd.isna(span["span_padre_id"]) else span["span_padre_id"]   # pandas usa NaN para "vacío"
+        hijos.setdefault(padre, []).append(span)
+
+    filas = []
+
+    def agregar(span, nivel):
+        filas.append({**span.to_dict(), "nivel": nivel})
+        for hijo in hijos.get(span["span_id"], []):
+            agregar(hijo, nivel + 1)
+
+    for raiz in hijos.get(None, []):
+        agregar(raiz, 0)
+    return pd.DataFrame(filas)
+
+
 # ---------- 1. Latencia ----------
 
 def percentiles(valores):
@@ -293,10 +318,9 @@ def ajustes_del_profesor(evaluaciones):
     ajustados = ajustes[ajustes["cambio"] != 0]
     return {"puntajes": len(ajustes), "ajustados": len(ajustados), "tasa": len(ajustados) / len(ajustes),
             "cambio_promedio": promedio(ajustados["cambio"].abs()) or 0,
-            # Por criterio: cuántos ajustó y, cuando ajustó, cuánto en promedio (+ subió, − bajó)
+            # Por criterio: cuántos puntajes subió y cuántos bajó el profesor
             "por_criterio": ajustes.groupby("criterio")["cambio"].agg(
-                puntajes="size", ajustados=lambda c: (c != 0).sum(),
-                cambio_cuando_ajusta=lambda c: c[c != 0].mean() if (c != 0).any() else 0.0),
+                puntajes="size", subio=lambda c: (c > 0).sum(), bajo=lambda c: (c < 0).sum()),
             "detalle": ajustes}
 
 

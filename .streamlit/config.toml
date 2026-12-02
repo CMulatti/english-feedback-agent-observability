@@ -1,0 +1,6 @@
+# Configuración de Streamlit para toda la app (las dos páginas).
+# base = "dark" usa el tema oscuro para todos; si se borra esta sección, cada persona
+# ve el tema de su sistema y puede cambiarlo en ⋮ → Settings.
+
+[theme]
+base = "dark"

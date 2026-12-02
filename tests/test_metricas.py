@@ -163,3 +163,18 @@ def test_precision_por_version(datos):
     _, _, ejecuciones = datos
     tabla = metricas.precision_por_version(ejecuciones)
     assert list(tabla["version"]) == ["v3"] and tabla.iloc[0]["ejecuciones"] == 1
+
+
+def test_arbol_de_traza(datos):
+    eventos, _, _ = datos
+    evaluada = metricas.desglose_por_traza(eventos).query("llamadas_llm == 3").iloc[0]
+    arbol = metricas.arbol_de_traza(eventos, evaluada["traza_id"])
+    assert arbol.iloc[0]["nombre"] == "evaluacion" and arbol.iloc[0]["nivel"] == 0
+    assert set(arbol[arbol["nivel"] == 2]["nombre"]) == {"retrieve_context", "evaluar_texto"}
+    assert len(arbol) == len(eventos[eventos["traza_id"] == evaluada["traza_id"]])
+
+
+def test_ajustes_separa_subidas_y_bajadas(datos):
+    _, evaluaciones, _ = datos
+    por_criterio = metricas.ajustes_del_profesor(evaluaciones)["por_criterio"]
+    assert por_criterio.loc["Organization", "bajo"] == 1 and por_criterio.loc["Organization", "subio"] == 0
